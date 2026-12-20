@@ -14,6 +14,8 @@ def main() -> None:
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE + "\n", encoding="utf-8")
+    # Read-back integrity check: exactly one line, byte-for-byte.
+    assert out.read_text(encoding="utf-8") == LINE + "\n"
 
 
 if __name__ == "__main__":
